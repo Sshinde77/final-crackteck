@@ -283,9 +283,13 @@ class _CombinedProfileScreenState extends State<CombinedProfileScreen> {
                         time: logoutTime,
                         bg: const Color(0xFFFFE9E9),
                         iconBg: const Color(0xFFEE2D2A),
-                        icon: attendanceProvider.isUpdating ? Icons.sync : Icons.logout,
+                        icon: attendanceProvider.isUpdating
+                            ? Icons.sync
+                            : Icons.logout,
                         titleColor: const Color(0xFFEE2D2A),
-                        onTap: attendanceProvider.canClockOut ? _handleClockOut : null,
+                        onTap: attendanceProvider.canClockOut
+                            ? _handleClockOut
+                            : null,
                       ),
                     ),
                   ],
@@ -615,7 +619,8 @@ class _OptionTile extends StatelessWidget {
                 ),
               ),
             ),
-            trailing ?? const Icon(Icons.arrow_forward, color: AppColors.primary),
+            trailing ??
+                const Icon(Icons.arrow_forward, color: AppColors.primary),
           ],
         ),
       ),

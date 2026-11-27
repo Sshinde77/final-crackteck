@@ -18,7 +18,8 @@ class FieldExecutivePaymentDoneScreen extends StatefulWidget {
       _FieldExecutivePaymentDoneScreenState();
 }
 
-class _FieldExecutivePaymentDoneScreenState extends State<FieldExecutivePaymentDoneScreen> {
+class _FieldExecutivePaymentDoneScreenState
+    extends State<FieldExecutivePaymentDoneScreen> {
   static const Color darkGreen = AppColors.primary;
   static const Color lightGreen = AppColors.primarySurface;
   Timer? _timer;

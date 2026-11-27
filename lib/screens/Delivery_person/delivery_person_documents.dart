@@ -417,7 +417,10 @@ class _DocImageRow extends StatelessWidget {
             children: const [
               Text(
                 'Edit',
-                style: TextStyle(color: Color(0xFFEE2D2A), fontWeight: FontWeight.w700),
+                style: TextStyle(
+                  color: Color(0xFFEE2D2A),
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               SizedBox(width: 4),
               Icon(Icons.edit, size: 14, color: Color(0xFFEE2D2A)),

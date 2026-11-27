@@ -135,9 +135,7 @@ class ProfileModel {
       state: string(json['state']),
       country: string(json['country']),
       pincode: string(json['pincode'] ?? json['zip']),
-      employmentType: string(
-        json['employment_type'] ?? json['employmentType'],
-      ),
+      employmentType: string(json['employment_type'] ?? json['employmentType']),
       assignedArea: string(json['assigned_area'] ?? json['area']),
       vehicleType: string(json['vehicle_type'] ?? json['vehicleType']),
       vehicleNo: string(

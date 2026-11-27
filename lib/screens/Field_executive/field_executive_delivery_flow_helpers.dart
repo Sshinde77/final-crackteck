@@ -188,17 +188,16 @@ class FieldExecutiveDeliveryRequest {
       'title',
     ]);
 
-    final imageUrl = MediaUrl.fromMap(product, const [
-      'main_product_image',
-      'product_image',
-      'image',
-      'thumbnail',
-    ], fallback: MediaUrl.fromMap(json, const [
-      'main_product_image',
-      'product_image',
-      'image',
-      'service_image',
-    ]));
+    final imageUrl = MediaUrl.fromMap(
+      product,
+      const ['main_product_image', 'product_image', 'image', 'thumbnail'],
+      fallback: MediaUrl.fromMap(json, const [
+        'main_product_image',
+        'product_image',
+        'image',
+        'service_image',
+      ]),
+    );
 
     return FieldExecutiveDeliveryRequest(
       raw: Map<String, dynamic>.from(json),

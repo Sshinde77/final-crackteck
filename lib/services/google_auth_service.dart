@@ -19,8 +19,9 @@ class GoogleAuthService {
   // being built can crash the whole screen when web configuration is absent.
   GoogleSignIn? _googleSignIn;
 
-  GoogleSignIn get _client =>
-      _googleSignIn ??= GoogleSignIn(scopes: const <String>['email', 'profile']);
+  GoogleSignIn get _client => _googleSignIn ??= GoogleSignIn(
+    scopes: const <String>['email', 'profile'],
+  );
 
   Future<GoogleAuthResult> signIn() async {
     try {

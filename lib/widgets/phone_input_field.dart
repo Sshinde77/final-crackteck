@@ -107,10 +107,7 @@ class PhoneInputField extends StatelessWidget {
             padding: const EdgeInsets.only(top: 6, left: 4),
             child: Text(
               errorText!,
-              style: const TextStyle(
-                color: Color(0xFFEE2D2A),
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: Color(0xFFEE2D2A), fontSize: 12),
             ),
           ),
       ],

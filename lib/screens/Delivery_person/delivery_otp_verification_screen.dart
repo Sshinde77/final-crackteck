@@ -2,8 +2,10 @@ import '../../constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/media/media_url.dart';
 import '../../provider/delivery_person/delivery_order_action_provider.dart';
 import '../../routes/app_routes.dart';
+import '../../services/delivery_person/delivery_orders_service.dart';
 
 class DeliveryOtpVerificationScreen extends StatefulWidget {
   final int roleId;
@@ -26,14 +28,123 @@ class _DeliveryOtpVerificationScreenState
     extends State<DeliveryOtpVerificationScreen> {
   final TextEditingController _otpController = TextEditingController();
   static const Color green = AppColors.primary;
+  String _productImageUrl = '';
+  String _productName = '';
 
   @override
   void initState() {
     super.initState();
+    _loadProductDetails();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<DeliveryOrderActionProvider>().startOtpTimer();
     });
+  }
+
+  Future<void> _loadProductDetails() async {
+    try {
+      final detail = await DeliveryOrdersService().fetchOrderDetail(
+        widget.orderId,
+      );
+      final order = _asMap(detail['order']) ?? detail;
+      final items = order['order_items'];
+      final firstItem = items is List && items.isNotEmpty
+          ? _asMap(items.first)
+          : null;
+      final productDetails = _asMap(firstItem?['product_details']);
+      final imageUrl = MediaUrl.fromMap(productDetails, const [
+        'main_product_image_url',
+        'additional_product_images_url',
+        'product_image_url',
+        'main_product_image',
+        'product_image',
+        'image_url',
+        'image',
+      ]);
+      final productName = _readText(
+        productDetails,
+        const ['product_name', 'name', 'title'],
+        fallback: _readText(firstItem, const ['product_name', 'name', 'title']),
+      );
+
+      if (!mounted) return;
+      setState(() {
+        _productImageUrl = imageUrl;
+        _productName = productName;
+      });
+    } catch (_) {
+      // The OTP flow should remain usable even if the optional product image
+      // request fails.
+    }
+  }
+
+  Map<String, dynamic>? _asMap(dynamic value) {
+    if (value is Map<String, dynamic>) return value;
+    if (value is Map) return Map<String, dynamic>.from(value);
+    return null;
+  }
+
+  String _readText(
+    Map<String, dynamic>? source,
+    List<String> keys, {
+    String fallback = '',
+  }) {
+    if (source == null) return fallback;
+    for (final key in keys) {
+      final value = source[key]?.toString().trim() ?? '';
+      if (value.isNotEmpty && value.toLowerCase() != 'null') return value;
+    }
+    return fallback;
+  }
+
+  Widget _buildProductPreview() {
+    if (_productImageUrl.isEmpty && _productName.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: 28),
+      decoration: BoxDecoration(
+        color: AppColors.primarySurface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: green.withValues(alpha: 0.12)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 76,
+            height: 76,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: _productImageUrl.isEmpty
+                ? const Icon(Icons.inventory_2_outlined, color: green, size: 32)
+                : Image.network(
+                    _productImageUrl,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const Icon(
+                      Icons.inventory_2_outlined,
+                      color: green,
+                      size: 32,
+                    ),
+                  ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              _productName.isEmpty ? 'Product' : _productName,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -107,6 +218,7 @@ class _DeliveryOtpVerificationScreenState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 40),
+              _buildProductPreview(),
               const Text(
                 'Please provide the OTP to proceed with the delivery.',
                 style: TextStyle(

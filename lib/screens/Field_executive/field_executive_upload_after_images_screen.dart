@@ -192,7 +192,9 @@ class _FieldExecutiveUploadAfterImagesScreenState
                   margin: const EdgeInsets.only(right: 12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: primaryGreen.withValues(alpha: 0.3)),
+                    border: Border.all(
+                      color: primaryGreen.withValues(alpha: 0.3),
+                    ),
                     image: isVideo
                         ? null
                         : DecorationImage(

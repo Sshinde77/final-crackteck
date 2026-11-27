@@ -1855,7 +1855,9 @@ class _FieldExecutiveInstallationChecklistScreenState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(message),
-          backgroundColor: response.success ? primaryGreen : const Color(0xFFEE2D2A),
+          backgroundColor: response.success
+              ? primaryGreen
+              : const Color(0xFFEE2D2A),
         ),
       );
 
@@ -2640,7 +2642,9 @@ class _FieldExecutiveInstallationChecklistScreenState
                                   decoration: BoxDecoration(
                                     color: AppColors.primary,
                                     borderRadius: BorderRadius.circular(999),
-                                    border: Border.all(color: AppColors.primary),
+                                    border: Border.all(
+                                      color: AppColors.primary,
+                                    ),
                                   ),
                                   child: Text(
                                     'Part will be marked as used on submit',

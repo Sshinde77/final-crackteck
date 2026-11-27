@@ -24,7 +24,8 @@ class DeliverypickupparcelScreen extends StatefulWidget {
       _DeliverypickupparcelScreenState();
 }
 
-class _DeliverypickupparcelScreenState extends State<DeliverypickupparcelScreen> {
+class _DeliverypickupparcelScreenState
+    extends State<DeliverypickupparcelScreen> {
   static const Color green = AppColors.primary;
   static const Color lightGreen = AppColors.primarySurface;
 

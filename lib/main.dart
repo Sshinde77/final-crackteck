@@ -145,12 +145,7 @@ class _CrackTechAppState extends State<CrackTechApp>
         // bottom bars, but this provides a safe app-wide baseline.
         builder: (context, child) {
           if (child == null) return const SizedBox.shrink();
-          return SafeArea(
-            top: false,
-            left: false,
-            right: false,
-            child: child,
-          );
+          return SafeArea(top: false, left: false, right: false, child: child);
         },
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(

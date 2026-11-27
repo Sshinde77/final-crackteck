@@ -68,7 +68,8 @@ class MediaUrl {
     final path = raw.startsWith('/') ? raw.substring(1) : raw;
     if (path.isEmpty) return '';
 
-    final storagePath = path.startsWith('diagnosis_photos/') ||
+    final storagePath =
+        path.startsWith('diagnosis_photos/') ||
             path.startsWith('kyc_documents/')
         ? 'storage/$path'
         : path;

@@ -505,10 +505,7 @@ class StockItemCard extends StatelessWidget {
         children: [
           const Text(
             'Qty',
-            style: TextStyle(
-              fontSize: 12,
-              color: Color(0xFFEE2D2A),
-            ),
+            style: TextStyle(fontSize: 12, color: Color(0xFFEE2D2A)),
           ),
           const SizedBox(height: 4),
           Text(

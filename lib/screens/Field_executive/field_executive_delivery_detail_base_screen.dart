@@ -445,11 +445,7 @@ class _ErrorBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.error_outline,
-            size: 18,
-            color: Color(0xFFEE2D2A),
-          ),
+          const Icon(Icons.error_outline, size: 18, color: Color(0xFFEE2D2A)),
           const SizedBox(width: 8),
           Expanded(
             child: Text(

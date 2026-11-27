@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/navigation_service.dart';
 import '../core/secure_storage_service.dart';
 import '../routes/app_routes.dart';
+import 'notification_service.dart';
 
 class SessionManager {
   SessionManager._();
@@ -284,6 +285,7 @@ class SessionManager {
   }
 
   static Future<void> logoutAndNavigate({int? roleId}) async {
+    await NotificationService.instance.unregisterTokenFromBackendIfPossible();
     await clearSession();
     await NavigationService.navigateToAuthRoot(roleId: roleId);
   }

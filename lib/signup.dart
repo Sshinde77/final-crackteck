@@ -2,12 +2,10 @@ import 'dart:convert';
 import 'package:country_state_city_picker/model/select_status_model.dart'
     as csc_picker;
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/app_colors.dart';
@@ -275,49 +273,9 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 
   Future<bool> _requestDocumentPermission() async {
-    if (defaultTargetPlatform != TargetPlatform.android) return true;
-
-    var status = await Permission.photos.status;
-    if (!status.isGranted && !status.isLimited) {
-      status = await Permission.photos.request();
-    }
-
-    if (status.isGranted || status.isLimited) return true;
-
-    var storageStatus = await Permission.storage.status;
-    if (!storageStatus.isGranted) {
-      storageStatus = await Permission.storage.request();
-    }
-
-    if (storageStatus.isGranted) return true;
-
-    if (status.isPermanentlyDenied || storageStatus.isPermanentlyDenied) {
-      if (!mounted) return false;
-      final openSettings = await showDialog<bool>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: const Text('Permission required'),
-          content: const Text(
-            'Allow photo and file access in Settings to upload your document.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              child: const Text('Open Settings'),
-            ),
-          ],
-        ),
-      );
-      if (openSettings == true) await openAppSettings();
-    } else {
-      _snack('Photo and file permission is required to upload documents.');
-    }
-
-    return false;
+    // FilePicker opens the platform document picker and does not require
+    // broad photo or external-storage permissions.
+    return true;
   }
 
   Future<void> _goToDocumentsStep() async {

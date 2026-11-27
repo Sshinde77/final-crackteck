@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../constants/api_constants.dart';
-import '../../model/Delivery_person/delivery_order_model.dart';
+import '../../model/delivery_person/delivery_order_model.dart';
 import '../../provider/attendance_provider.dart';
 import '../../provider/delivery_person/delivery_home_provider.dart';
 import '../../routes/app_routes.dart';
@@ -805,13 +805,12 @@ class HeaderWithSearch extends StatelessWidget {
             alignment: Alignment.topLeft,
             child: Row(
               children: [
-                const Text(
-                  'SRB COMPUTER',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.8,
-                    fontSize: 16,
+                SizedBox(
+                  width: 108,
+                  height: 34,
+                  child: Image.asset(
+                    'assets/logo-light.png',
+                    fit: BoxFit.contain,
                   ),
                 ),
                 const Spacer(),
@@ -1307,19 +1306,68 @@ class OrderCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
-              Text(
-                '$_fromLabel\n${order.from}',
-                style: const TextStyle(fontSize: 12, height: 1.25),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                '$_toLabel\n${order.to}',
-                style: const TextStyle(fontSize: 12, height: 1.25),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildProductImage(),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '$_fromLabel\n${order.from}',
+                          style: const TextStyle(fontSize: 12, height: 1.25),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          '$_toLabel\n${order.to}',
+                          style: const TextStyle(fontSize: 12, height: 1.25),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildProductImage() {
+    return Container(
+      width: 72,
+      height: 72,
+      decoration: BoxDecoration(
+        color: AppColors.primarySurface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.12)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x12000000),
+            blurRadius: 6,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: order.imageUrl.trim().isEmpty
+          ? const Icon(
+              Icons.inventory_2_outlined,
+              color: AppColors.primary,
+              size: 30,
+            )
+          : Image.network(
+              order.imageUrl,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const Icon(
+                Icons.inventory_2_outlined,
+                color: AppColors.primary,
+                size: 30,
+              ),
+            ),
     );
   }
 }
@@ -1355,9 +1403,7 @@ class _HomeStateCard extends StatelessWidget {
           const SizedBox(height: 12),
           ElevatedButton(
             onPressed: onTap,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-            ),
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
             child: Text(
               actionLabel,
               style: const TextStyle(color: Colors.white),

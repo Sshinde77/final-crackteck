@@ -219,7 +219,9 @@ class _ProductListScreenState extends State<ProductListScreen> {
 
   Widget _productImage(String imagePathOrUrl) {
     final isAsset = imagePathOrUrl.startsWith('assets/');
-    final imageSource = isAsset ? imagePathOrUrl : MediaUrl.resolve(imagePathOrUrl);
+    final imageSource = isAsset
+        ? imagePathOrUrl
+        : MediaUrl.resolve(imagePathOrUrl);
 
     if (imageSource.isEmpty) {
       return const Icon(Icons.image_not_supported, color: Colors.grey);

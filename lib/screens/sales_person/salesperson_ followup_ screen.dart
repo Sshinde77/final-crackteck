@@ -214,7 +214,10 @@ class _SalesPersonFollowUpScreenState extends State<SalesPersonFollowUpScreen> {
                               Navigator.pop(ctx);
                               _deleteFollowUp(item);
                             },
-                            icon: const Icon(Icons.delete, color: Color(0xFFEE2D2A)),
+                            icon: const Icon(
+                              Icons.delete,
+                              color: Color(0xFFEE2D2A),
+                            ),
                             label: const Text(
                               "Delete",
                               style: TextStyle(

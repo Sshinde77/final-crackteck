@@ -331,7 +331,9 @@ class _DeliveryOtpVerificationScreenState
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: response.success ? _primaryGreen : const Color(0xFFEE2D2A),
+        backgroundColor: response.success
+            ? _primaryGreen
+            : const Color(0xFFEE2D2A),
       ),
     );
 
@@ -466,7 +468,9 @@ class _DeliveryOtpVerificationScreenState
                   ? 'Cash received confirmed successfully'
                   : 'Failed to confirm cash received'),
         ),
-        backgroundColor: response.success ? _primaryGreen : const Color(0xFFEE2D2A),
+        backgroundColor: response.success
+            ? _primaryGreen
+            : const Color(0xFFEE2D2A),
       ),
     );
 
@@ -775,7 +779,9 @@ class _DeliveryOtpVerificationScreenState
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message),
-        backgroundColor: response.success ? _primaryGreen : const Color(0xFFEE2D2A),
+        backgroundColor: response.success
+            ? _primaryGreen
+            : const Color(0xFFEE2D2A),
       ),
     );
 
@@ -969,10 +975,7 @@ class _CashReceivedSliderState extends State<CashReceivedSlider> {
                   gradient: const LinearGradient(
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
-                    colors: [
-                      AppColors.primary,
-                      AppColors.primary,
-                    ],
+                    colors: [AppColors.primary, AppColors.primary],
                   ),
                   borderRadius: BorderRadius.circular(30),
                 ),

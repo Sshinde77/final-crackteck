@@ -104,13 +104,12 @@ class _FieldExecutiveHomeTabState extends State<FieldExecutiveHomeTab> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'SRB Computer',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: isSmall ? 20 : 24,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 0.5,
+                        SizedBox(
+                          width: isSmall ? 90 : 108,
+                          height: isSmall ? 34 : 42,
+                          child: Image.asset(
+                            'assets/logo-light.png',
+                            fit: BoxFit.contain,
                           ),
                         ),
                         const Spacer(),
@@ -585,7 +584,9 @@ class _JobCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: isSmall ? 10 : 12,
                             fontWeight: FontWeight.bold,
-                            color: job.priority == 'High' ? const Color(0xFFEE2D2A) : AppColors.primary,
+                            color: job.priority == 'High'
+                                ? const Color(0xFFEE2D2A)
+                                : AppColors.primary,
                           ),
                         ),
                       ],
@@ -783,10 +784,10 @@ class JobItem {
       return null;
     }
 
-    final product = firstProductMap(json['products']) ??
-        firstProductMap(json['product']);
-    final amcPlan = firstProductMap(json['amc_plan']) ??
-        firstProductMap(json['amcPlan']);
+    final product =
+        firstProductMap(json['products']) ?? firstProductMap(json['product']);
+    final amcPlan =
+        firstProductMap(json['amc_plan']) ?? firstProductMap(json['amcPlan']);
     final coveredItem = firstProductMap(
       amcPlan?['covered_items_details'] ?? amcPlan?['coveredItemsDetails'],
     );

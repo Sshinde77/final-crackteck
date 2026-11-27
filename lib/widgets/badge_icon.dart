@@ -6,7 +6,12 @@ class BadgeIcon extends StatelessWidget {
   final int count;
   final VoidCallback onTap;
 
-  const BadgeIcon({super.key, required this.icon, required this.count, required this.onTap});
+  const BadgeIcon({
+    super.key,
+    required this.icon,
+    required this.count,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {

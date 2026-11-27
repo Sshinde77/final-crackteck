@@ -22,7 +22,8 @@ class ProductToBeDeliveredScreen extends StatefulWidget {
       _ProductToBeDeliveredScreenState();
 }
 
-class _ProductToBeDeliveredScreenState extends State<ProductToBeDeliveredScreen> {
+class _ProductToBeDeliveredScreenState
+    extends State<ProductToBeDeliveredScreen> {
   static const Color _green = AppColors.primary;
 
   int _unreadNoti = 1;

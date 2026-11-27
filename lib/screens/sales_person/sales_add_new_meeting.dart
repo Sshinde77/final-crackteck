@@ -732,7 +732,11 @@ class _NewMeetingScreenState extends State<NewMeetingScreen> {
             padding: const EdgeInsets.only(top: 6),
             child: Row(
               children: [
-                const Icon(Icons.error_outline, size: 16, color: Color(0xFFEE2D2A)),
+                const Icon(
+                  Icons.error_outline,
+                  size: 16,
+                  color: Color(0xFFEE2D2A),
+                ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(

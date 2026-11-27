@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../constants/api_constants.dart';
 import '../../core/media/media_url.dart';
-import '../../model/Delivery_person/return_order_detail_model.dart';
+import '../../model/delivery_person/return_order_detail_model.dart';
 import '../../routes/app_routes.dart';
 import '../../services/api_service.dart';
 
@@ -364,15 +364,15 @@ class _DeliveryProductDetailScreenState
 
   String get _displayImageUrl {
     final productDetails = _mapFrom(_product['product_details']);
-    return MediaUrl.fromMap(productDetails, const [
-      'main_product_image',
-      'product_image',
-      'image',
-    ], fallback: MediaUrl.fromMap(_product, const [
-      'main_product_image',
-      'product_image',
-      'image',
-    ], fallback: MediaUrl.resolve(_typedReturnOrderDetail?.product.imageUrl)));
+    return MediaUrl.fromMap(
+      productDetails,
+      const ['main_product_image', 'product_image', 'image'],
+      fallback: MediaUrl.fromMap(
+        _product,
+        const ['main_product_image', 'product_image', 'image'],
+        fallback: MediaUrl.resolve(_typedReturnOrderDetail?.product.imageUrl),
+      ),
+    );
   }
 
   String get _displayProductName => _firstNonEmpty(<dynamic>[

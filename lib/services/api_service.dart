@@ -12,7 +12,7 @@ import '../core/network/api_http_client.dart';
 import '../core/navigation_service.dart';
 import '../core/secure_storage_service.dart';
 import '../model/api_response.dart';
-import '../model/Delivery_person/return_order_detail_model.dart';
+import '../model/delivery_person/return_order_detail_model.dart';
 import '../model/field executive/diagnosis_item.dart';
 import '../model/field executive/field_executive_service_request_detail.dart';
 import 'session_manager.dart';
@@ -219,15 +219,14 @@ class ApiService {
         },
       );
       debugPrint('🔵 API Request: POST $loginUri');
-      debugPrint('🔵 Request Query: role_id=$roleId, phone_number=$phoneNumber');
+      debugPrint(
+        '🔵 Request Query: role_id=$roleId, phone_number=$phoneNumber',
+      );
       final response = await _httpClient
           .post(
             loginUri,
             headers: _headers,
-            body: jsonEncode({
-              'role_id': roleId,
-              'phone_number': phoneNumber,
-            }),
+            body: jsonEncode({'role_id': roleId, 'phone_number': phoneNumber}),
           )
           .timeout(ApiConstants.requestTimeout);
 
@@ -287,7 +286,8 @@ class ApiService {
       debugPrint('🔴 Timeout: $e');
       return ApiResponse(
         success: false,
-        message: 'Server is not responding. Please check your internet connection and try again.',
+        message:
+            'Server is not responding. Please check your internet connection and try again.',
       );
     } catch (e) {
       debugPrint('🔴 Unexpected Error: $e');
@@ -1600,13 +1600,15 @@ class ApiService {
 
   /// Fetch notifications list
   /// GET /notifications (optionally with user_id)
-  static Future<List<dynamic>> fetchNotifications() async {
+  static Future<List<dynamic>> fetchNotifications({int? roleId}) async {
     final storedUserId = await SecureStorageService.getUserId();
-    final url = storedUserId != null
-        ? Uri.parse(
-            ApiConstants.notifications,
-          ).replace(queryParameters: {'user_id': storedUserId.toString()})
-        : Uri.parse(ApiConstants.notifications);
+    final storedRoleId = roleId ?? await SecureStorageService.getRoleId();
+    final query = <String, String>{};
+    if (storedUserId != null) query['user_id'] = storedUserId.toString();
+    if (storedRoleId != null) query['role_id'] = storedRoleId.toString();
+    final url = Uri.parse(
+      ApiConstants.notifications,
+    ).replace(queryParameters: query);
 
     try {
       debugPrint('🔵 API Request: GET $url');
@@ -1627,9 +1629,15 @@ class ApiService {
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
 
-        // Handle different response structures
-        if (decoded is Map<String, dynamic> && decoded.containsKey('data')) {
-          return decoded['data'] is List ? decoded['data'] : [];
+        if (decoded is Map<String, dynamic>) {
+          final notifications = decoded['notifications'];
+          if (notifications is List) return notifications;
+
+          final data = decoded['data'];
+          if (data is List) return data;
+          if (data is Map && data['notifications'] is List) {
+            return data['notifications'] as List;
+          }
         }
         if (decoded is List) return decoded;
         return [];
@@ -4429,9 +4437,7 @@ class ApiService {
         if (raw == null) return null;
 
         if (raw is Map) {
-          final item = DiagnosisItem.fromJson(
-            Map<String, dynamic>.from(raw),
-          );
+          final item = DiagnosisItem.fromJson(Map<String, dynamic>.from(raw));
           if (item.name.trim().isEmpty) return null;
           return item;
         }

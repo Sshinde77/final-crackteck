@@ -18,7 +18,8 @@ class FieldExecutivePersonalInfo extends StatefulWidget {
       _FieldExecutivePersonalInfoState();
 }
 
-class _FieldExecutivePersonalInfoState extends State<FieldExecutivePersonalInfo> {
+class _FieldExecutivePersonalInfoState
+    extends State<FieldExecutivePersonalInfo> {
   static const Color midGreen = AppColors.primary;
   static const Color darkGreen = AppColors.primary;
 

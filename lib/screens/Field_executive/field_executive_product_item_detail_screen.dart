@@ -626,7 +626,9 @@ class _FieldExecutiveProductItemDetailScreenState
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFEE2D2A),
                                   borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(color: const Color(0xFFEE2D2A)),
+                                  border: Border.all(
+                                    color: const Color(0xFFEE2D2A),
+                                  ),
                                 ),
                                 child: Text(
                                   widget.priority,

@@ -453,6 +453,7 @@ class _FieldExecutiveInstallationDetailScreenState
       'service_image',
     ]);
   }
+
   String get _customerName {
     final firstName = _readFromMap(_customerMap, const [
       'first_name',
@@ -813,8 +814,17 @@ class _FieldExecutiveInstallationDetailScreenState
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(codeOrId, style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
-              Text(location, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+              Text(
+                codeOrId,
+                style: const TextStyle(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Text(
+                location,
+                style: const TextStyle(fontSize: 12, color: Colors.grey),
+              ),
             ],
           ),
         ],
@@ -839,7 +849,8 @@ class _FieldExecutiveInstallationDetailScreenState
     }
 
     final lowerUrl = normalized.toLowerCase().split('?').first;
-    final isVideo = lowerUrl.endsWith('.mp4') ||
+    final isVideo =
+        lowerUrl.endsWith('.mp4') ||
         lowerUrl.endsWith('.mov') ||
         lowerUrl.endsWith('.avi') ||
         lowerUrl.endsWith('.mkv') ||

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -97,16 +95,9 @@ class MediaPickerService {
     required bool isVideo,
   }) async {
     if (source == ImageSource.gallery) {
-      if (!Platform.isIOS) {
-        return true;
-      }
-      return _requestPermission(
-        context,
-        permission: Permission.photos,
-        title: 'Photos permission needed',
-        message:
-            'Allow photo library access so you can attach existing images to the service record.',
-      );
+      // image_picker uses the system photo picker on Android, so broad photo
+      // library access is not required.
+      return true;
     }
 
     final bool cameraGranted = await _requestPermission(

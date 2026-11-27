@@ -268,8 +268,9 @@ class _NewQuotationScreenState extends State<NewQuotationScreen> {
       _selectedProductImageName = pickedFile.name;
       _selectedProductImageBytes = pickedFile.bytes;
       final path = pickedFile.path;
-      _selectedProductImage =
-          kIsWeb || path == null || path.trim().isEmpty ? null : File(path);
+      _selectedProductImage = kIsWeb || path == null || path.trim().isEmpty
+          ? null
+          : File(path);
     });
   }
 
@@ -521,7 +522,11 @@ class _NewQuotationScreenState extends State<NewQuotationScreen> {
             padding: const EdgeInsets.only(top: 6),
             child: Row(
               children: [
-                const Icon(Icons.error_outline, size: 16, color: Color(0xFFEE2D2A)),
+                const Icon(
+                  Icons.error_outline,
+                  size: 16,
+                  color: Color(0xFFEE2D2A),
+                ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
@@ -590,7 +595,11 @@ class _NewQuotationScreenState extends State<NewQuotationScreen> {
             padding: const EdgeInsets.only(top: 6),
             child: Row(
               children: [
-                const Icon(Icons.error_outline, size: 16, color: Color(0xFFEE2D2A)),
+                const Icon(
+                  Icons.error_outline,
+                  size: 16,
+                  color: Color(0xFFEE2D2A),
+                ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
@@ -817,9 +826,9 @@ class _NewQuotationScreenState extends State<NewQuotationScreen> {
                                     _selectedProductImageBytes == null
                                 ? 'Select product image'
                                 : _selectedProductImageName ??
-                                    _fileNameFromPath(
-                                      _selectedProductImage!.path,
-                                    ),
+                                      _fileNameFromPath(
+                                        _selectedProductImage!.path,
+                                      ),
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(fontWeight: FontWeight.w600),
                           ),

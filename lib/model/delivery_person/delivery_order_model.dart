@@ -1,3 +1,5 @@
+import '../../core/media/media_url.dart';
+
 enum DeliveryOrderStatus { pending, delivered, cancelled }
 
 enum DeliveryOrderCategory {
@@ -21,6 +23,7 @@ class DeliveryOrderModel {
     required this.rawStatus,
     required this.status,
     required this.category,
+    this.imageUrl = '',
   });
 
   final String id;
@@ -34,6 +37,7 @@ class DeliveryOrderModel {
   final String rawStatus;
   final DeliveryOrderStatus status;
   final DeliveryOrderCategory category;
+  final String imageUrl;
   bool get isDelivered => status == DeliveryOrderStatus.delivered;
 
   factory DeliveryOrderModel.fromJson(Map<String, dynamic> json) {
@@ -90,6 +94,7 @@ class DeliveryOrderModel {
         json['updated_at'] ??
         '';
     final parsed = DateTime.tryParse(rawDate.toString());
+    final localParsed = parsed?.toLocal();
     final rawId =
         (json['display_id'] ??
                 json['order_id'] ??
@@ -116,17 +121,18 @@ class DeliveryOrderModel {
             .toString();
     final isDelivered = _isDelivered(json, compactStatus);
     final isCancelled = _isCancelled(json, compactStatus);
+    final imageUrl = _extractImageUrl(json);
 
     return DeliveryOrderModel(
       id: normalizedId,
       displayId: displayId,
       requestId: requestId,
-      date: parsed == null
+      date: localParsed == null
           ? (rawDate.toString().isEmpty ? '--' : rawDate.toString())
-          : '${parsed.day}-${parsed.month}-${parsed.year}',
-      time: parsed == null
+          : '${localParsed.day}-${localParsed.month}-${localParsed.year}',
+      time: localParsed == null
           ? (json['time']?.toString() ?? '--')
-          : formatTime(parsed),
+          : formatTime(localParsed),
       from: from,
       to: to,
       accepted:
@@ -143,6 +149,7 @@ class DeliveryOrderModel {
           ? DeliveryOrderStatus.delivered
           : DeliveryOrderStatus.pending,
       category: category,
+      imageUrl: imageUrl,
     );
   }
 
@@ -158,6 +165,7 @@ class DeliveryOrderModel {
     String? rawStatus,
     DeliveryOrderStatus? status,
     DeliveryOrderCategory? category,
+    String? imageUrl,
   }) {
     return DeliveryOrderModel(
       id: id ?? this.id,
@@ -171,7 +179,38 @@ class DeliveryOrderModel {
       rawStatus: rawStatus ?? this.rawStatus,
       status: status ?? this.status,
       category: category ?? this.category,
+      imageUrl: imageUrl ?? this.imageUrl,
     );
+  }
+
+  static String _extractImageUrl(Map<String, dynamic> json) {
+    final sources = <Map<String, dynamic>>[json];
+    final orderItems = json['order_items'];
+    if (orderItems is List) {
+      for (final item in orderItems) {
+        if (item is! Map) continue;
+        final itemMap = Map<String, dynamic>.from(item);
+        sources.add(itemMap);
+        final productDetails = itemMap['product_details'];
+        if (productDetails is Map) {
+          sources.add(Map<String, dynamic>.from(productDetails));
+        }
+      }
+    }
+
+    for (final source in sources) {
+      final image = MediaUrl.fromMap(source, const [
+        'main_product_image_url',
+        'additional_product_images_url',
+        'product_image_url',
+        'image_url',
+        'main_product_image',
+        'product_image',
+        'image',
+      ]);
+      if (image.isNotEmpty) return image;
+    }
+    return '';
   }
 
   static DeliveryOrderCategory _parseCategory(Map<String, dynamic> json) {

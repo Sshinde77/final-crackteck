@@ -25,10 +25,7 @@ class rolesccreen extends StatelessWidget {
                 SizedBox(
                   width: 250,
                   height: 64,
-                  child: Image.asset(
-                    'assets/logo.png',
-                    fit: BoxFit.contain,
-                  ),
+                  child: Image.asset('assets/logo.png', fit: BoxFit.contain),
                 ),
                 const SizedBox(height: 32),
 

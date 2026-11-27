@@ -25,6 +25,7 @@ class AppRoutes {
   static const String salespersonMeeting = '/salesperson-meeting';
   static const String salespersonQuotation = '/salesperson-quotation';
   static const String salespersonProfile = '/salesperson-profile';
+  static const String salespersonNotification = '/salesperson-notification';
   static const String SalesPersonPersonalInfoScreen =
       '/salesperson-personal-info';
   static const String SalesPersonAttendanceScreen = '/salesperson-attendance';

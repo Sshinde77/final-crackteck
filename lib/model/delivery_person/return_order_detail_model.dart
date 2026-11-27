@@ -376,15 +376,15 @@ class ReturnOrderProduct {
         details['mac_address'],
         details['macAddress'],
       ], fallback: ''),
-      imageUrl: MediaUrl.fromMap(details, const [
-        'main_product_image',
-        'product_image',
-        'image',
-      ], fallback: MediaUrl.fromMap(orderItem, const [
-        'main_product_image',
-        'product_image',
-        'image',
-      ])),
+      imageUrl: MediaUrl.fromMap(
+        details,
+        const ['main_product_image', 'product_image', 'image'],
+        fallback: MediaUrl.fromMap(orderItem, const [
+          'main_product_image',
+          'product_image',
+          'image',
+        ]),
+      ),
       unitPrice: _firstNonEmpty(<dynamic>[
         orderItem['unit_price'],
         orderItem['line_total'],

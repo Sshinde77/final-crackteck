@@ -768,10 +768,14 @@ class _FieldExecutiveAllProductsScreenState
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: isCompleted ? AppColors.primary : const Color(0xFFEE2D2A),
+                            color: isCompleted
+                                ? AppColors.primary
+                                : const Color(0xFFEE2D2A),
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
-                              color: isCompleted ? AppColors.primary : const Color(0xFFEE2D2A),
+                              color: isCompleted
+                                  ? AppColors.primary
+                                  : const Color(0xFFEE2D2A),
                             ),
                           ),
                           child: Text(
@@ -806,7 +810,11 @@ class _FieldExecutiveAllProductsScreenState
                 ),
                 child: Text(
                   item.priority,
-                  style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFFEE2D2A)),
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFFEE2D2A),
+                  ),
                 ),
               ),
             ),

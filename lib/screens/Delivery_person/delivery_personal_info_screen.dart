@@ -19,7 +19,8 @@ class DeliveryPersonalInfoScreen extends StatefulWidget {
       _DeliveryPersonalInfoScreenState();
 }
 
-class _DeliveryPersonalInfoScreenState extends State<DeliveryPersonalInfoScreen> {
+class _DeliveryPersonalInfoScreenState
+    extends State<DeliveryPersonalInfoScreen> {
   static const Color green = AppColors.primary;
 
   @override

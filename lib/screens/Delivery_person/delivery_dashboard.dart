@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:srb_computer_engineer/widgets/delivery_man_bottom_navigation.dart';
 
-import '../../widgets/placeholder.dart';
 import 'delivery_home_tab.dart';
 import 'delivery_profile_tab.dart';
+import 'delivery_track_order.dart';
 
 class DeliveryDashboard extends StatefulWidget {
   final int roleId;
@@ -38,7 +38,7 @@ class _DeliveryDashboardState extends State<DeliveryDashboard> {
       DeliveryPersonHomeTab(roleId: widget.roleId, roleName: widget.roleName),
 
       /// 💬 CHAT / ORDERS
-      ComingSoonScreen(roleId: widget.roleId, roleName: widget.roleName),
+      TotalDeliveryScreen(roleId: widget.roleId, roleName: widget.roleName),
 
       /// 👤 PROFILE (temporary)
       DeliveryProfileScreen(roleId: widget.roleId, roleName: widget.roleName),
@@ -52,6 +52,8 @@ class _DeliveryDashboardState extends State<DeliveryDashboard> {
 
       bottomNavigationBar: DeliveryBottomNavigation(
         currentIndex: _currentIndex,
+        middleLabel: 'Track Your Work',
+        middleIcon: Icons.track_changes_outlined,
         onTap: (index) {
           setState(() => _currentIndex = index);
         },

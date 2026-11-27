@@ -6,12 +6,14 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 
 import '../constants/api_constants.dart';
 import '../core/navigation_service.dart';
 import '../core/network/api_http_client.dart';
 import '../core/secure_storage_service.dart';
+import '../screens/notification_center_screen.dart';
 
 const bool _notificationsDisabledForBuild = bool.fromEnvironment(
   'DISABLE_NOTIFICATIONS',
@@ -31,6 +33,54 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   debugPrint('FCM background message: ${message.messageId}');
+
+  // The backend can send data-only FCM messages. Android does not create a
+  // system notification for those automatically, so display one here from
+  // the background isolate.
+  final notifications = FlutterLocalNotificationsPlugin();
+  const androidSettings = AndroidInitializationSettings('@mipmap/ic_launcher');
+  const settings = InitializationSettings(
+    android: androidSettings,
+    iOS: DarwinInitializationSettings(),
+  );
+  await notifications.initialize(settings);
+  await notifications
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >()
+      ?.createNotificationChannel(_defaultNotificationChannel);
+
+  final title =
+      message.notification?.title ??
+      message.data['title']?.toString() ??
+      'SRB Computer';
+  final body =
+      message.notification?.body ??
+      message.data['body']?.toString() ??
+      message.data['message']?.toString();
+  if (body == null || body.isEmpty) return;
+
+  await notifications.show(
+    message.hashCode,
+    title,
+    body,
+    NotificationDetails(
+      android: AndroidNotificationDetails(
+        _defaultNotificationChannel.id,
+        _defaultNotificationChannel.name,
+        channelDescription: _defaultNotificationChannel.description,
+        importance: Importance.max,
+        priority: Priority.high,
+        icon: '@mipmap/ic_launcher',
+      ),
+      iOS: const DarwinNotificationDetails(
+        presentAlert: true,
+        presentBadge: true,
+        presentSound: true,
+      ),
+    ),
+    payload: jsonEncode(message.data),
+  );
 }
 
 class NotificationService {
@@ -166,7 +216,10 @@ class NotificationService {
     final RemoteNotification? notification = message.notification;
     final String? title =
         notification?.title ?? message.data['title']?.toString();
-    final String? body = notification?.body ?? message.data['body']?.toString();
+    final String? body =
+        notification?.body ??
+        message.data['body']?.toString() ??
+        message.data['message']?.toString();
 
     if ((title == null || title.isEmpty) && (body == null || body.isEmpty)) {
       return;
@@ -339,22 +392,22 @@ class NotificationService {
         return;
       }
 
-      final Uri uri = Uri.parse(ApiConstants.FCMtoken).replace(
-        queryParameters: <String, String>{
-          'user_id': userId.toString(),
-          'role_id': roleId.toString(),
-          'fcm_token': token,
-          'device_type': deviceType,
-          'device_id': deviceId,
-        },
-      );
+      final Uri uri = Uri.parse(ApiConstants.FCMtoken);
 
       final response = await _httpClient.post(
         uri,
         headers: <String, String>{
           'Accept': 'application/json',
+          'Content-Type': 'application/json',
           'Authorization': 'Bearer $accessToken',
         },
+        body: jsonEncode(<String, dynamic>{
+          'user_id': userId,
+          'role_id': roleId,
+          'fcm_token': token,
+          'device_type': deviceType,
+          'device_id': deviceId,
+        }),
       );
 
       if (response.statusCode >= 200 && response.statusCode < 300) {
@@ -371,13 +424,48 @@ class NotificationService {
     }
   }
 
-  void _handleNotificationTapData(Map<String, dynamic> rawData) {
+  /// Removes this device token from the backend before the local session is
+  /// cleared. The API requires a JSON body on DELETE.
+  Future<void> unregisterTokenFromBackendIfPossible() async {
+    if (_notificationsDisabledForBuild) return;
+    try {
+      final token = await SecureStorageService.getFcmToken();
+      final accessToken = await SecureStorageService.getAccessToken();
+      if (token == null ||
+          token.isEmpty ||
+          accessToken == null ||
+          accessToken.isEmpty) {
+        return;
+      }
+
+      final request = http.Request('DELETE', Uri.parse(ApiConstants.FCMtoken))
+        ..headers.addAll(<String, String>{
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $accessToken',
+        })
+        ..body = jsonEncode(<String, dynamic>{'fcm_token': token});
+      final response = await _httpClient.send(request);
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        debugPrint('FCM token removed from backend successfully.');
+      } else {
+        debugPrint('FCM token removal failed: ${response.statusCode}');
+      }
+    } catch (error) {
+      // Logout must still continue if the notification endpoint is offline.
+      debugPrint('FCM token removal error: $error');
+    }
+  }
+
+  Future<void> _handleNotificationTapData(Map<String, dynamic> rawData) async {
     final navigator = NavigationService.navigatorKey.currentState;
     if (navigator == null) return;
 
     final Map<String, dynamic> data = Map<String, dynamic>.from(rawData);
     final String? routeName =
-        data['route']?.toString() ?? data['screen']?.toString();
+        data['route']?.toString() ??
+        data['screen']?.toString() ??
+        data['route_name']?.toString();
 
     if (routeName != null &&
         routeName.isNotEmpty &&
@@ -388,8 +476,22 @@ class NotificationService {
 
     final dynamic type = data['type'] ?? data['notification_type'];
     final String? normalizedType = type?.toString().trim().toLowerCase();
-    if (normalizedType == 'notification' || normalizedType == 'notifications') {
-      navigator.pushNamed('/field_executive_notification');
+    if (normalizedType == 'notification' ||
+        normalizedType == 'notifications' ||
+        routeName == null ||
+        routeName.isEmpty) {
+      final roleId = await SecureStorageService.getRoleId() ?? 1;
+      final roleName = roleId == 2
+          ? 'Delivery Person'
+          : roleId == 3
+          ? 'Salesperson'
+          : 'Field Executive';
+      navigator.push(
+        MaterialPageRoute(
+          builder: (_) =>
+              NotificationCenterScreen(roleId: roleId, roleName: roleName),
+        ),
+      );
     }
   }
 }

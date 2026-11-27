@@ -30,7 +30,9 @@ class CustomButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor ?? AppColors.buttonBackground,
           disabledBackgroundColor:
-              (backgroundColor ?? AppColors.buttonBackground).withValues(alpha: 0.6),
+              (backgroundColor ?? AppColors.buttonBackground).withValues(
+                alpha: 0.6,
+              ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.buttonBorderRadius),
           ),

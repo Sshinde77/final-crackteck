@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../model/Delivery_person/delivery_order_model.dart';
+import '../../model/delivery_person/delivery_order_model.dart';
 import '../../services/delivery_person/delivery_orders_service.dart';
 
 class DeliveryHomeProvider extends ChangeNotifier {

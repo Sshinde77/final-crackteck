@@ -390,10 +390,7 @@ class _LoginScreenState extends State<LoginScreen> {
         backgroundColor: const Color(0xFFF6F7FB),
         elevation: 0,
         surfaceTintColor: Colors.transparent,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xFF182134)),
-          onPressed: () => Navigator.pop(context),
-        ),
+        automaticallyImplyLeading: false,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -412,6 +409,29 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: () {
+                          Navigator.pushNamedAndRemoveUntil(
+                            context,
+                            AppRoutes.roleSelection,
+                            (route) => false,
+                          );
+                        },
+                        icon: const Icon(
+                          Icons.arrow_back,
+                          color: Color(0xFF182134),
+                        ),
+                        label: const Text(
+                          'Back to role selection',
+                          style: TextStyle(
+                            color: Color(0xFF182134),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
                     const SizedBox(height: 20),
                     Image.asset(
                       'assets/logo.png',
@@ -452,7 +472,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF152033).withValues(alpha: 0.06),
+                            color: const Color(
+                              0xFF152033,
+                            ).withValues(alpha: 0.06),
                             blurRadius: 24,
                             offset: const Offset(0, 10),
                           ),

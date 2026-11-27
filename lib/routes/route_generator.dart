@@ -74,6 +74,7 @@ import '../screens/Delivery_person/delivery_terms_condition.dart';
 import '../screens/Delivery_person/delivery_otp_verification_screen.dart'
     as delivery_person;
 import '../screens/Delivery_person/map_with-start.dart';
+import '../screens/notification_center_screen.dart';
 import '../temp_placeholder_screen.dart';
 import 'app_routes.dart';
 import 'package:srb_computer_engineer/otp_screen.dart';
@@ -185,6 +186,15 @@ class RouteGenerator {
               roleId: 3,
               roleName: 'Salesperson',
             ),
+          ),
+          settings: settings,
+        );
+
+      case AppRoutes.salespersonNotification:
+        return MaterialPageRoute(
+          builder: (_) => const NotificationCenterScreen(
+            roleId: 3,
+            roleName: 'Salesperson',
           ),
           settings: settings,
         );
@@ -408,14 +418,14 @@ class RouteGenerator {
         );
 
       case AppRoutes.FieldExecutiveNotificationScreen:
-        // final args = settings.arguments as fieldexecutivenotificationArguments?;
-        // if (args == null) {
-        //   return _errorRoute('Arguments missing');
-        // }
+        final args = settings.arguments as fieldexecutivenotificationArguments?;
+        if (args == null) {
+          return _errorRoute('Arguments missing');
+        }
         return MaterialPageRoute(
-          builder: (_) => const EnigneerNotificationScreen(
-            // roleId: args.roleId,
-            // roleName: args.roleName,
+          builder: (_) => NotificationCenterScreen(
+            roleId: args.roleId,
+            roleName: args.roleName,
           ),
           settings: settings,
         );

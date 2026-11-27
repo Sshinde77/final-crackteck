@@ -236,30 +236,19 @@ class _SalespersonDashboardState extends State<SalespersonDashboard> {
           ),
         ),
         titleSpacing: 18,
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.bolt, color: Colors.white, size: 22),
-            SizedBox(width: 6),
-            Text(
-              'SRB COMPUTER',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1.2,
-                fontSize: 18,
-              ),
+            SizedBox(
+              width: 108,
+              height: 40,
+              child: Image.asset('assets/logo-light.png', fit: BoxFit.contain),
             ),
           ],
         ),
         actions: [
           IconButton(
             onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Notifications feature coming soon'),
-                  duration: Duration(seconds: 2),
-                ),
-              );
+              Navigator.pushNamed(context, AppRoutes.salespersonNotification);
             },
             icon: const Icon(Icons.notifications_none, color: Colors.white),
           ),

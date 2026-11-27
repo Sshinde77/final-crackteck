@@ -73,15 +73,15 @@ class DeliveryRequestModel {
       json['total_amount'],
       json['amount'],
     ]);
-    final mainProductImage = MediaUrl.fromMap(product, const [
-      'main_product_image',
-      'product_image',
-      'image',
-    ], fallback: MediaUrl.fromMap(json, const [
-      'main_product_image',
-      'product_image',
-      'image',
-    ]));
+    final mainProductImage = MediaUrl.fromMap(
+      product,
+      const ['main_product_image', 'product_image', 'image'],
+      fallback: MediaUrl.fromMap(json, const [
+        'main_product_image',
+        'product_image',
+        'image',
+      ]),
+    );
     final status = _firstText([
       json['status'],
       json['delivery_status'],
